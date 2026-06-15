@@ -13,7 +13,12 @@ from langchain_openai import ChatOpenAI
 load_dotenv()
 
 # Create a ChatOpenAI instance
-model = ChatOpenAI(model=os.environ.get("AI_MODEL", "gpt-5-mini"))
+# model = ChatOpenAI(model=os.environ.get("AI_MODEL", "gpt-5-mini"))
+model = ChatOpenAI(
+    model="gpt-4o-mini",
+    base_url=os.getenv("AI_ENDPOINT"),
+    api_key=os.getenv("AI_API_KEY"),
+)
 
 # Define different personalities via system prompts
 personalities = [
